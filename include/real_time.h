@@ -12,18 +12,11 @@
 
 // Real-time
 #define EEPROM_COLOR_OFS_LIMIT  (60 * 300 * SYS_FREQ) // 300min
-#define GET_NET_TIME_CNT_LIMIT  (86400 * SYS_FREQ)    // 24h * 60 * 60
-
-extern time_t DRAM_ATTR time_base;
-extern time_t DRAM_ATTR time_offset;
-extern u32    DRAM_ATTR get_net_time_cnt;
 
 /****************************************************************************************/
 /****************************************************************************************/
 void eff_real_time();
 u32 real_time_color();
-void get_net_time();
-u8 http_time();
 
 /****************************************************************************************/
 /****************************************************************************************/

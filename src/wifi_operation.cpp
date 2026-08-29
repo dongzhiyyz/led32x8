@@ -19,6 +19,7 @@ void save_user_info()
   preferences.putString("longitude", save_data.longitude);
   preferences.putString("latitude", save_data.latitude);
   preferences.putString("adcode", save_data.adcode);
+  LOGI("save wifi and location info.\n");
 }
 
 void WiFiEvent(arduino_event_id_t event)
@@ -57,13 +58,13 @@ void eff_wifi_connect()
     step++;
     sys_cnt = 0;
 
-    IPAddress ip(192, 168, 100, 150);
-    IPAddress gw(192, 168, 100, 1);
-    IPAddress mask(255, 255, 255, 0);
-    IPAddress dns1(192, 168, 100, 1);      // 路由器
-    IPAddress dns2(8, 8, 8, 8);            // 备用
+    // IPAddress ip(192, 168, 100, 150);
+    // IPAddress gw(192, 168, 100, 1);
+    // IPAddress mask(255, 255, 255, 0);
+    // IPAddress dns1(192, 168, 100, 1);      // 路由器
+    // IPAddress dns2(8, 8, 8, 8);            // 备用
+    // WiFi.config(ip, gw, mask, dns1, dns2); // 配置静态 IP，提升连接速度
     WiFi.onEvent(WiFiEvent);               // 注册 WiFi 事件回调
-    WiFi.config(ip, gw, mask, dns1, dns2); // 配置静态 IP，提升连接速度
     WiFi.setSleep(false);                  // 关闭 WiFi 省电模式，提升连接速度
 
     if (save_data.ssid.length())
@@ -127,14 +128,11 @@ void eff_wifi_connect()
           LOGI("time synced OK\n");
         else
           LOGW("time sync failed, fallback millis()\n");
-        
+
         save_flag = 1;
         save_user_info();
-        
-        // 初始化Mqtt
-        init_mqtt();
 
-        LOGI("save wifi and location info.\n");
+        init_mqtt(); // 初始化Mqtt
       }
 
       // show ok logo

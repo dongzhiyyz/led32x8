@@ -50,14 +50,13 @@ void eff_time_weather()
   refresh = 0;
   if (sys_interval(100))
   {
-    time_t real_t, tmp;
-    struct tm *p_time;
+    time_t now;
+    struct tm timeinfo;
 
     refresh = 1;
-    tmp = time_offset / SYS_FREQ;
-    real_t = time_base + tmp;
-    p_time = localtime(&real_t);
-    strftime(led_show_text, sizeof(led_show_text), "%H:%M", p_time);
+    time(&now);
+    localtime_r(&now, &timeinfo);
+    strftime(led_show_text, sizeof(led_show_text), "%H:%M", &timeinfo);
     led_show_char(leds_data, 13, 1, led_show_text, LED_SZIE_45, int2rgb(real_time_color()));
 
     static u8 cnt = 0;

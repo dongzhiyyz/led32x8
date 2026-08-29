@@ -212,9 +212,7 @@ void vTask_SystemTick(void *pvParameters)
     vTaskDelayUntil(&xLastWakeTime, xFrequency);
 
     sys_cnt++;
-    time_offset++;
     temp_comp_cnt++;
-    get_net_time_cnt++;
     get_weather_cnt++;
 
     // 按键处理

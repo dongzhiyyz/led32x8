@@ -78,7 +78,7 @@ void init_mqtt()
   mqttClient.onConnect(onMqttConnect);
   mqttClient.onDisconnect(onMqttDisConnect);
   mqttClient.onMessage(onMqttMessage);
-  mqttClient.setServer("192.168.100.25", 1883);
+  mqttClient.setServer("192.168.100.26", 1883);
   mqttClient.setKeepAlive(30);
   mqttClient.setClientId("esp32_led32x8");
   mqttClient.setCredentials("dongzhi", "mqtt13093");
